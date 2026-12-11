@@ -5,7 +5,7 @@ namespace App\Http\Resources;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class District extends JsonResource
+class DistrictResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -19,7 +19,7 @@ class District extends JsonResource
             'province_id' => $this->city_id,
             'code' => $this->code,
             'name' => $this->name,
-            'province' => new District($this->whenLoaded('city')),
+            'City' => new CityResource($this->whenLoaded('city')),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
