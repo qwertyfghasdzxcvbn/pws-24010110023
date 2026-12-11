@@ -16,10 +16,10 @@ class DistrictResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'province_id' => $this->city_id,
+            'city_id' => $this->city_id,
             'code' => $this->code,
             'name' => $this->name,
-            'City' => new CityResource($this->whenLoaded('city')),
+            'city' => new CityResource($this->whenLoaded('city')),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
