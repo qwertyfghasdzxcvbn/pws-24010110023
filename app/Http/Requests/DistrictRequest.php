@@ -2,10 +2,11 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Validation\Rule;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class City extends FormRequest
+class District extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -21,9 +22,13 @@ class City extends FormRequest
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
-    {
+    { 
+        $wajib = $this->isMethod('patch') ? 'sometimes' : 'required';
         return [
-            //
+            'city_id' => [$wajib, 'integer', Rule::exists('cities', 'id')->whereNull('deleted_at'),],
+            'code' => [$wajib, 'string', 'max:10', Rule::unique('districs')->ignore($this->route('district')),],
+            'name' => [$wajib, 'string', 'max:100'],
+            
         ];
     }
 }
