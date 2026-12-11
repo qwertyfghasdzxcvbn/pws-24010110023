@@ -6,14 +6,14 @@ use Illuminate\Validation\Rule;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class District extends FormRequest
+class DistrictRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -26,7 +26,7 @@ class District extends FormRequest
         $wajib = $this->isMethod('patch') ? 'sometimes' : 'required';
         return [
             'city_id' => [$wajib, 'integer', Rule::exists('cities', 'id')->whereNull('deleted_at'),],
-            'code' => [$wajib, 'string', 'max:10', Rule::unique('districs')->ignore($this->route('district')),],
+            'code' => [$wajib, 'string', 'max:10', Rule::unique('districts')->ignore($this->route('district')),],
             'name' => [$wajib, 'string', 'max:100'],
             
         ];
