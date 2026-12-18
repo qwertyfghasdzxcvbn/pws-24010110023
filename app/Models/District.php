@@ -7,10 +7,10 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable(['city_id','code','name'])]
-class DistrictModel extends Model
+class District extends Model
 {
     use SoftDeletes;
     public function city(){
-        return $this->belongsTo(CityModel::class);
+        return $this->belongsTo(City::class);
     }
 }
