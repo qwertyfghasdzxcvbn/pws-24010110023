@@ -43,8 +43,21 @@ class CityController extends Controller
     {
         abort_if($city->districts()->exists(), 409, 'City still has districts.');
 
-        $city->delete()->SoftDelete();
+        $city->delete();
 
         return response()->noContent();
+    }
+    public function restore(int $id){
+     
+    $city = City::onlyTrashed()->findOrFail($id);
+
+    abort_if(Province::where('id', $city->province_id)->doesntExist(),409, 'Province is Deleted');
+
+    $city->restore();
+    
+    return response()->json([
+        'data' => $city
+    ]);
+
     }
 }

@@ -35,21 +35,27 @@ Route::middleware('auth:api')->group(function () {
         ->only(['index', 'show']);
 
     Route::get('provinces/{province}/cities', [CityController::class, 'byProvince']);
-    
+
     Route::get('cities/{city}/districts', [DistrictController::class, 'byCity']);
-    
+
     // Aksi khusus admin
     Route::apiResource('provinces', ProvinceController::class)
         ->except(['index', 'show'])
         ->middleware('can:manage-provinces');
 
+    Route::post('cities/{id}/restore', [CityController::class, 'restore'])
+        ->middleware('can:restore-regions');
+
+    Route::post('districts/{id}/restore', [DistrictController::class, 'restore'])
+        ->middleware('can:restore-regions');
+
     // Aksi khusus Admin dan Operator
     Route::apiResource('cities', CityController::class)
         ->except(['index', 'show'])
-        ->middleware('can:manage-region');
+        ->middleware('can:manage-regions');
 
     Route::apiResource('districts', DistrictController::class)
         ->except(['index', 'show'])
-        ->middleware('can:manage-region');
+        ->middleware('can:manage-regions');
 
 });
