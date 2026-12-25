@@ -43,7 +43,7 @@ class CityController extends Controller
     {
         abort_if($city->districts()->exists(), 409, 'City still has districts.');
 
-        $city->delete();
+        $city->delete()->SoftDelete();
 
         return response()->noContent();
     }
