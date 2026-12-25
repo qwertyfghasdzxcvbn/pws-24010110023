@@ -51,7 +51,7 @@ class CityController extends Controller
      
     $city = City::onlyTrashed()->findOrFail($id);
 
-    abort_if(Province::where('id', $city->province_id)->doesntExist(),409, 'Province is Deleted');
+    abort_if(Province::where('id', $city->province_id)->doesntExist(),409, 'Province is deleted.');
 
     $city->restore();
     

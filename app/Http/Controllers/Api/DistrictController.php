@@ -50,7 +50,7 @@ class DistrictController extends Controller
      
     $district = District::onlyTrashed()->findOrFail($id);
 
-    abort_if(City::where('id', $district->city_id)->doesntExist(),409, 'City where the district is located is Deleted');
+    abort_if(City::where('id', $district->city_id)->doesntExist(),409, 'City is deleted.');
 
     $district->restore();
     

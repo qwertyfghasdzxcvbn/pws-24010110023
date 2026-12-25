@@ -24,19 +24,25 @@ Provinsi = Kalimantan Utara
 
 ## Tugas 3 — Otorisasi Role & Restore Data Wilayah
 
+### Endpoint Restore
+
+| Method | URL | Keterangan |
+| :--- | :--- | :--- |
+| POST | `/api/cities/{id}/restore` | Memulihkan data kota yang terhapus (khusus `admin`) |
+| POST | `/api/districts/{id}/restore` | Memulihkan data kecamatan yang terhapus (khusus `admin`) |
+
 ### Tabel Hak Akses Role
 
-| Aksi / Endpoint | `user` | `operator` | `admin` |
-| :--- | :---: | :---: | :---: |
-| `GET` semua data (`provinces`, `cities`, `districts`, nested) | Ya | Ya | Ya |
-| `POST`, `PUT`, `PATCH`, `DELETE` pada `provinces` | Tidak (`403`) | Tidak (`403`) | Ya |
-| `POST`, `PUT`, `PATCH`, `DELETE` pada `cities` dan `districts` | Tidak (`403`) | Ya | Ya |
-| `POST /api/cities/{id}/restore` | Tidak (`403`) | Tidak (`403`) | Ya |
-| `POST /api/districts/{id}/restore` | Tidak (`403`) | Tidak (`403`) | Ya |
+| Endpoint | Tanpa Token | `user` | `operator` | `admin` |
+| :--- | :---: | :---: | :---: | :---: |
+| `GET` semua endpoint `provinces`, `cities`, `districts` | `401` | `200` | `200` | `200` |
+| `POST`, `PUT`, `PATCH`, `DELETE` `/api/provinces` | `401` | `403` | `403` | Ya |
+| `POST`, `PUT`, `PATCH`, `DELETE` `/api/cities` dan `/api/districts` | `401` | `403` | Ya | Ya |
+| `POST /api/cities/{id}/restore` dan `/api/districts/{id}/restore` | `401` | `403` | `403` | Ya |
 
-## Contoh Response
-#### http://127.0.0.1:8000/api/cities/7/restore
+### Contoh Response
 
+#### 1. Restore Berhasil (`200 OK`) — `POST http://127.0.0.1:8000/api/cities/7/restore`
 ```json
 {
     "data": {
@@ -50,10 +56,10 @@ Provinsi = Kalimantan Utara
     }
 }
 ```
-#### http://127.0.0.1:8000/api/cities/7/restore
 
-``` json
+#### 2. Restore Ditolak Karena Provinsi Terhapus (`409 Conflict`) — `POST http://127.0.0.1:8000/api/cities/7/restore`
+```json
 {
-    "message": "Province is Deleted"
+    "message": "Province is deleted."
 }
 ```
